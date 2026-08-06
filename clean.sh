@@ -9,9 +9,9 @@ fi;
 
 echo "### Cleanup for ${OS} ###"
 
-stow -v -d "$HOME/.dotfiles" -t "$HOME" -D .home_base
+stow -v -d "$HOME/.dotfiles" -t "$HOME" -D home_base
 [[ $OS == "Mac" ]] && {
-  stow -v -d "$HOME/.dotfiles" -t "$HOME" -D .home_mac
+  stow -v -d "$HOME/.dotfiles" -t "$HOME" -D home_mac
 }
 
 rm -rf "$HOME/.zcompdump" "$HOME/.zcompdump.zwc" "$HOME/.local/share/sheldon"
