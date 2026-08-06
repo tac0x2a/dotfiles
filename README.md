@@ -17,4 +17,4 @@ chmod +x ./install.sh
 ./install.sh
 ```
 
-Please see [install.sh](install.shh)
+Please see [install.sh](install.sh)

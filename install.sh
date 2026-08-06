@@ -52,7 +52,7 @@ echo ""
 [[ $OS == "Linux" ]] && {
   echo "chsh -s $(which zsh)"
   echo "ln -s /mnt/c/Users/$(whoami)/Desktop ~/Desktop"
-  echo "ln -s /mnt/c/Usersj/$(whoami)/GoogleDrive ~/GoogleDrive"
+  echo "ln -s /mnt/c/Users/$(whoami)/GoogleDrive ~/GoogleDrive"
 }
 [[ $OS == "Mac" ]] && {
   [[ -d ~/Google\ Drive ]] && {
