@@ -15,7 +15,7 @@ source "${HOME}/.zsh/aliases.zsh"
 [ -f ~/.zshrc.mine ] && source ~/.zshrc.mine
 
 # Added by Antigravity
-export PATH="/Users/tac/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
 # Added by Antigravity IDE
-export PATH="/Users/tac/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
