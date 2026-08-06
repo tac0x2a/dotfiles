@@ -16,3 +16,6 @@ source "${HOME}/.zsh/aliases.zsh"
 
 # Added by Antigravity
 export PATH="/Users/tac/.antigravity/antigravity/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/tac/.antigravity-ide/antigravity-ide/bin:$PATH"

@@ -5,7 +5,8 @@ cask "ghostty"
 cask "google-chrome"
 cask "visual-studio-code"
 cask "raycast"
-cask "antigravity"
+cask "antigravity-cli"
+cask "antigravity-ide"
 
 # Docker Environments
 brew "colima" # https://github.com/abiosoft/colima
