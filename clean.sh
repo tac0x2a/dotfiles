@@ -75,12 +75,10 @@ if has_cmd brew; then
   brew cleanup
 fi
 
-# 3. dotfiles (stow unlinking) ---------------------------------------------------------------
 echo "==> Unlinking dotfiles..."
-stow -v -d "${DOTFILES_DIR}" -t "$HOME" -D home_base
-[[ $OS == "Mac" ]] && {
-  stow -v -d "${DOTFILES_DIR}" -t "$HOME" -D home_mac
-}
+STOW_PACKAGES="home_base"
+[[ $OS == "Mac" ]] && STOW_PACKAGES="home_base home_mac"
+stow -v -d "${DOTFILES_DIR}" -t "$HOME" -D $STOW_PACKAGES
 
 # 4. Clean up generated caches and empty local configs ---------------------------------------
 echo "==> Removing cache and temporary files..."

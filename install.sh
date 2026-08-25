@@ -57,8 +57,9 @@ fi
 [[ -d ~/.dotfiles ]] || git clone https://github.com/tac0x2a/dotfiles.git ~/.dotfiles
 
 echo "==> Linking dotfiles..."
-stow -v -R -d "${DOTFILES_DIR}" -t "$HOME" home_base
-[[ $OS == "Mac" ]] && stow -v -R -d "${DOTFILES_DIR}" -t "$HOME" home_mac
+STOW_PACKAGES="home_base"
+[[ $OS == "Mac" ]] && STOW_PACKAGES="home_base home_mac"
+stow -v -R -d "${DOTFILES_DIR}" -t "$HOME" $STOW_PACKAGES
 
 [[ -e ~/.gitconfig.local ]] || cat <<'EOF' > ~/.gitconfig.local
 # [user]
