@@ -1,4 +1,4 @@
 #######
 # Env #
 #######
-export PATH="${HOME}/.bin:${PATH}"
+export PATH="${HOME}/.local/share/mise/shims:${HOME}/.bin:${PATH}"

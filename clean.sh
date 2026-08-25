@@ -16,3 +16,17 @@ stow -v -d "$HOME/.dotfiles" -t "$HOME" -D home_base
 
 rm -rf "$HOME/.zcompdump" "$HOME/.zcompdump.zwc" "$HOME/.local/share/sheldon"
 # rm -rf .dotfiles
+
+# Homebrew -----------------------------------------------------------------------------------
+if command -v brew >/dev/null 2>&1; then
+  echo "==> Cleaning up Homebrew..."
+  brew autoremove
+  brew cleanup
+fi
+
+# mise ---------------------------------------------------------------------------------------
+if command -v mise >/dev/null 2>&1; then
+  echo "==> Cleaning up mise..."
+  mise prune -y
+fi
+
