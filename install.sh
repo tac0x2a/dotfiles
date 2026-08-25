@@ -9,33 +9,56 @@ fi;
 
 echo "### Setup for ${OS} ###"
 
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Helpers ------------------------------------------------------------------------------------
+has_cmd() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+load_brew_env() {
+  if ! has_cmd brew; then
+    for bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+      if [[ -x "$bin" ]]; then
+        eval "$("$bin" shellenv)"
+        break
+      fi
+    done
+  fi
+}
+
 # Setup
 [[ $OS == "Linux" ]] && {
   sudo apt update
-  sudo apt install -y wget curl git tmux zsh stow
+  sudo apt install -y wget curl git tmux zsh stow build-essential file
 }
 
 # Homebrew -----------------------------------------------------------------------------------
-[[ -d $HOMEBREW_PREFIX ]] || {
-  [[ $OS == "Linux" ]] && sudo apt install -y build-essential file
+load_brew_env
+
+if ! has_cmd brew; then
+  echo "==> Installing Homebrew..."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-}
+  load_brew_env
+fi
 
 # brew basic packages
-[[ -d $HOMEBREW_PREFIX ]] && {
-  brew bundle install
+if has_cmd brew; then
+  echo "==> Installing Homebrew packages..."
+  [[ -f "${DOTFILES_DIR}/Brewfile" ]] && brew bundle install --file="${DOTFILES_DIR}/Brewfile"
 
   # for Mac Environment
-  [[ $OS == "Mac" ]] && {
-    brew bundle install --file Brewfile.mac
+  [[ $OS == "Mac" && -f "${DOTFILES_DIR}/Brewfile.mac" ]] && {
+    brew bundle install --file="${DOTFILES_DIR}/Brewfile.mac"
   }
-}
+fi
 
 # dotfiles -----------------------------------------------------------------------------------
 [[ -d ~/.dotfiles ]] || git clone https://github.com/tac0x2a/dotfiles.git ~/.dotfiles
 
-stow -v -d "$HOME/.dotfiles" -t "$HOME" home_base
-[[ $OS == "Mac" ]] && stow -v -d "$HOME/.dotfiles" -t "$HOME" home_mac
+echo "==> Linking dotfiles..."
+stow -v -R -d "${DOTFILES_DIR}" -t "$HOME" home_base
+[[ $OS == "Mac" ]] && stow -v -R -d "${DOTFILES_DIR}" -t "$HOME" home_mac
 
 [[ -e ~/.gitconfig.local ]] || cat <<'EOF' > ~/.gitconfig.local
 # [user]
@@ -44,6 +67,12 @@ stow -v -d "$HOME/.dotfiles" -t "$HOME" home_base
 EOF
 
 [[ -e ~/.zshrc.mine ]] || touch ~/.zshrc.mine
+
+# mise tools ---------------------------------------------------------------------------------
+if has_cmd mise; then
+  echo "==> Installing mise tools..."
+  mise install
+fi
 
 # symlinks -----------------------------------------------------------------------------------
 echo "--------------------------------------------------------------------------"
@@ -63,3 +92,4 @@ echo ""
 }
 echo "ssh-keygen -t rsa"
 echo 'ssh-copy-id ${user}@${remote_host}'
+

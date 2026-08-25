@@ -11,15 +11,33 @@ echo "### Cleanup for ${OS} ###"
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# Helpers ------------------------------------------------------------------------------------
+has_cmd() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+load_brew_env() {
+  if ! has_cmd brew; then
+    for bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+      if [[ -x "$bin" ]]; then
+        eval "$("$bin" shellenv)"
+        break
+      fi
+    done
+  fi
+}
+
 # 1. mise packages ---------------------------------------------------------------------------
-if command -v mise >/dev/null 2>&1; then
+if has_cmd mise; then
   echo "==> Uninstalling all mise packages..."
   mise uninstall --all -y
   rm -rf "$HOME/.local/share/mise" "$HOME/.local/state/mise"
 fi
 
 # 2. Homebrew packages (Uninstall packages defined in Brewfile & Brewfile.mac) ----------------
-if command -v brew >/dev/null 2>&1; then
+load_brew_env
+
+if has_cmd brew; then
   echo "==> Uninstalling Homebrew packages..."
 
   if [[ $OS == "Mac" && -f "${DOTFILES_DIR}/Brewfile.mac" ]]; then
