@@ -11,7 +11,7 @@
 }
 
 # これらは mise で管理するので Homebrew にインストールさせない
-export HOMEBREW_FORBIDDEN_FORMULAE="node python python3 pip"
+export HOMEBREW_FORBIDDEN_FORMULAE="python python3 pip"
 
 #################
 # Auto-Complete #
