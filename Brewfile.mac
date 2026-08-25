@@ -9,9 +9,7 @@ cask "antigravity-cli"
 cask "antigravity-ide"
 
 # Docker Environments
-brew "colima" # https://github.com/abiosoft/colima
 brew "docker"
-brew "docker-compose"
 
 # GNU commands for Mac
 brew "wget"

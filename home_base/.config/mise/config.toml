@@ -1,5 +1,5 @@
 [settings]
-install_before = "14d"
+minimum_release_age = "14d"
 
 [tools]
 aws-cli = "latest"
@@ -14,3 +14,8 @@ eza = "latest"
 jq = "latest"
 fzf = "latest"
 difftastic = "latest"
+starship = "latest"
+sheldon = "latest"
+colima = "latest"
+docker-compose = "latest"
+

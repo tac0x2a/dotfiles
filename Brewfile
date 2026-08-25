@@ -1,7 +1,5 @@
 brew "mise"
 brew "moreutils"
-brew "starship"
-brew "sheldon"
 brew "htop"
 brew "pwgen"
 brew "tig"
