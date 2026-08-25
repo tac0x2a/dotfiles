@@ -22,8 +22,12 @@ bindkey '^x^f' fzf-select-cdr
 
 # Ctrl-r : コマンドの実行履歴を表示
 function fzf-select-history() {
-	BUFFER=$(fc -R .zsh_history && history -r -i -n 1 | fzf --query "$LBUFFER" --no-sort | sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}\s+//')
-	CURSOR=$#BUFFER
+	local selected
+	selected=$(fc -RI "${HISTFILE:-$HOME/.zsh_history}" 2>/dev/null || true; history -r -i -n 1 | fzf --query "$LBUFFER" --no-sort | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}[[:space:]]+//')
+	if [[ -n "$selected" ]]; then
+		BUFFER="$selected"
+		CURSOR=$#BUFFER
+	fi
 	zle reset-prompt
 }
 zle -N fzf-select-history
