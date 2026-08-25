@@ -19,7 +19,6 @@ brew "curl"
 brew "git"
 brew "zsh"
 brew "zsh-completions"
-brew "htop"
 brew "emacs"
 
 brew "grep"
