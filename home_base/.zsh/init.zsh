@@ -41,7 +41,7 @@ eval "$(sheldon source)"
 # zoxide #
 ##########
 if command -v zoxide >/dev/null 2>&1; then
-	eval "$(zoxide init zsh)"
+	eval "$(zoxide init zsh --cmd cd)"
 	# 初回のみ cdr の履歴 (~/.chpwd-recent-dirs) を自動インポート
 	if [[ -s ~/.chpwd-recent-dirs && ! -f ~/.local/share/zoxide/.imported_from_cdr ]]; then
 		mkdir -p ~/.local/share/zoxide
