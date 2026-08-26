@@ -82,7 +82,7 @@ stow -v -d "${DOTFILES_DIR}" -t "$HOME" -D $STOW_PACKAGES
 
 # 4. Clean up generated caches and empty local configs ---------------------------------------
 echo "==> Removing cache and temporary files..."
-rm -rf "$HOME/.zcompdump"* "$HOME/.local/share/sheldon"
+rm -rf "$HOME/.zcompdump"* "$HOME/.local/share/sheldon" "$HOME/.local/share/zoxide" "$HOME/.local/share/atuin"
 [[ -f "$HOME/.zshrc.mine" && ! -s "$HOME/.zshrc.mine" ]] && rm -f "$HOME/.zshrc.mine"
 
 echo "### Cleanup is finished. ###"

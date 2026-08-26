@@ -8,17 +8,29 @@ export FZF_DEFAULT_OPTS=" -e \
  --prompt='🔍 ' --pointer='👉' \
  --color=hl:red,hl+:red,bg+:239"
 
-# Ctrl-x -> Ctrl-f : ディレクトリの移動履歴を表示
-function fzf-select-cdr() {
-	local -r selected_dir=$(cdr -l |  awk '{print $2}' | fzf --no-sort)
+# fd を fzf のバックエンドに設定 (.gitignore を尊重し高速化)
+if command -v fd >/dev/null 2>&1; then
+	export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
+	export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+	export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exclude .git'
+fi
+
+# Ctrl-x -> Ctrl-f : ディレクトリの移動履歴を表示 (zoxide / cdr)
+function fzf-select-dir() {
+	local selected_dir
+	if command -v zoxide >/dev/null 2>&1; then
+		selected_dir=$(zoxide query -l | fzf --no-sort)
+	elif command -v cdr >/dev/null 2>&1; then
+		selected_dir=$(cdr -l | awk '{print $2}' | fzf --no-sort)
+	fi
 	if [[ -n "$selected_dir" ]]; then
-		BUFFER="cd ${selected_dir}"
+		BUFFER="cd ${(q)selected_dir}"
 		zle accept-line
 	fi
 	zle reset-prompt
 }
-zle -N fzf-select-cdr
-bindkey '^x^f' fzf-select-cdr
+zle -N fzf-select-dir
+bindkey '^x^f' fzf-select-dir
 
 # Ctrl-r : コマンドの実行履歴を表示
 function fzf-select-history() {

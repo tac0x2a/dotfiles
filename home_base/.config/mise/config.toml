@@ -18,4 +18,6 @@ starship = "latest"
 sheldon = "latest"
 colima = "latest"
 docker-compose = "latest"
-
+zoxide = "latest"
+atuin = "latest"
+fd = "latest"
