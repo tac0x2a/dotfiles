@@ -51,6 +51,10 @@ if has_cmd brew; then
   [[ $OS == "Mac" && -f "${DOTFILES_DIR}/Brewfile.mac" ]] && {
     brew bundle install --file="${DOTFILES_DIR}/Brewfile.mac"
   }
+
+  # Ensure Homebrew share directory permissions are secure for zsh-completions
+  load_brew_env
+  [[ -n "$HOMEBREW_PREFIX" && -d "$HOMEBREW_PREFIX/share" ]] && chmod -R go-w "$HOMEBREW_PREFIX/share" 2>/dev/null || true
 fi
 
 # dotfiles -----------------------------------------------------------------------------------

@@ -17,10 +17,9 @@ export HOMEBREW_FORBIDDEN_FORMULAE="python python3 pip"
 # Auto-Complete #
 #################
 # for brew zsh-completions #
-[[ $(type brew) && $? == 0 ]] && {
-	chmod -R go-w "$(brew --prefix)/share"
-	FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-}
+if [[ -n "$HOMEBREW_PREFIX" && -d "$HOMEBREW_PREFIX/share/zsh-completions" ]]; then
+	FPATH="$HOMEBREW_PREFIX/share/zsh-completions:$FPATH"
+fi
 autoload -Uz bashcompinit && bashcompinit
 autoload -Uz compinit -u && compinit
 

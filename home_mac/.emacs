@@ -30,15 +30,14 @@
 ;; M-e で動的略語展開
 (global-set-key [?\M-e] 'dabbrev-expand)
 
-;; M-g で goto-line
-(global-set-key [?\M-g] 'goto-line)
-
 ;; M-r で置換
 (global-set-key [?\M-r] 'query-replace)
 
-;; M-g r でrgrep
+;; M-g プレフィックスマップ
 (define-prefix-command 'lrgrep-map)
 (global-set-key (kbd "M-g") 'lrgrep-map)
+(global-set-key (kbd "M-g g") 'goto-line)
+(global-set-key (kbd "M-g M-g") 'goto-line)
 (global-set-key (kbd "M-g M-r") 'rgrep)
 
 ;; M-g l でlgrep

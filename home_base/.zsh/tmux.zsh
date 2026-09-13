@@ -16,4 +16,6 @@ show-current-dir-as-window-name() {
 	fi
 }
 show-current-dir-as-window-name
+autoload -Uz add-zsh-hook
 add-zsh-hook chpwd show-current-dir-as-window-name
+

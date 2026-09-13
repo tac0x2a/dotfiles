@@ -47,8 +47,7 @@ bindkey '^r' fzf-select-history
 
 # Ctrl+x -> Ctrl+g : gcloud config configuration の切り替え
 function fzf-select-gcloud-config(){
-	which gcloud 2>&1 > /dev/null
-	[[ $? -ne 0 ]] && return;
+	command -v gcloud >/dev/null 2>&1 || return
 
 	local config_name=$(gcloud config configurations list | tail -n +2 | fzf | awk '{print $1}')
 	if [ ! -z $config_name ]; then
@@ -66,8 +65,7 @@ bindkey '^x^g' fzf-select-gcloud-config
 
 # Ctrl+x -> Ctrl+b : git branch の切り替え
 function fzf-select-git-branch(){
-	git status 2>&1 > /dev/null
-	[[ $? -ne 0 ]] && return;
+	git rev-parse --is-inside-work-tree >/dev/null 2>&1 || return
 
 	local branch_name=$(git branch --list | cut -c 3- | fzf --preview "git log --graph --pretty='format:%as %aN %d %s' {}" --preview-window down,70%,nowrap)
 	if [ ! -z $branch_name ]; then

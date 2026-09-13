@@ -9,16 +9,16 @@ alias lal='ls -al'
 
 
 # colors
-[ -x /usr/bin/dircolors ] && { # 色を付ける
-    eval "`dircolors -b`"
+if command -v dircolors >/dev/null 2>&1; then # 色を付ける
+    eval "$(dircolors -b)"
     alias ls='ls --color=auto'
-		export LS_COLORS='di=34:ln=35:so=32:pi=33:ex=31:bd=46;34:cd=43;34:su=41;30:sg=46;30:tw=42;30:ow=43;30'
-		zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+    export LS_COLORS='di=34:ln=35:so=32:pi=33:ex=31:bd=46;34:cd=43;34:su=41;30:sg=46;30:tw=42;30:ow=43;30'
+    zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 
-		alias grep='grep --color=auto'
+    alias grep='grep --color=auto'
     alias fgrep='fgrep --color=auto'
     alias egrep='egrep --color=auto'
-}
+fi
 
 # pagers
 export MANPAGER="/usr/bin/less -is"
@@ -40,7 +40,13 @@ export MANPAGER="/usr/bin/less -is"
 #クリップボード
 if [[ "$(uname)" == 'Darwin' ]]; then
 	alias clip='pbcopy' # for mac
-else [[ "$(expr substr $(uname -s) 1 5)" == 'Linux' ]];
-	# alias clip='xsel --clipboard'
-	alias clip='clip.exe' # for wsl
+elif [[ "$(uname)" == 'Linux' ]]; then
+	if command -v clip.exe >/dev/null 2>&1; then
+		alias clip='clip.exe' # for wsl
+	elif command -v xsel >/dev/null 2>&1; then
+		alias clip='xsel --clipboard' # for linux x11
+	elif command -v wl-copy >/dev/null 2>&1; then
+		alias clip='wl-copy' # for wayland
+	fi
 fi
+
