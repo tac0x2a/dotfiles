@@ -51,13 +51,13 @@ format = '[ $symbol $branch(:$remote_branch) ]($style)'
 
 [git_status]
 style = "bg:yellow fg:crust"
-format = '([$modified$staged$deleted$renamed$untracked$stashed ]($style))'
-modified = ''
-untracked = ''
-staged = '[+\($count\)](#1e6600 bg:yellow bold)'
-deleted = '[-\($count\)](#d20f39 bg:yellow bold)'
-renamed = '[ mv\($count\)](#4c4f69 bg:yellow bold)'
-stashed = '[ \(STASHED:$count\)](#4c4f69 bg:yellow bold)'
+format = '([$modified$staged$deleted$renamed$untracked$stashed]($style))'
+modified = ' '
+untracked = ' '
+staged = '[ $count ](#1e6600 bg:yellow bold)'
+deleted = '[ $count ](#d20f39 bg:yellow bold)'
+renamed = '[ $count ](#4c4f69 bg:yellow bold)'
+stashed = '[ $count ](#4c4f69 bg:yellow bold)'
 
 [python]
 symbol = ""

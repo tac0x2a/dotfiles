@@ -58,6 +58,10 @@ clipboard-codepoint-map = U+E0B0=U+007C
 clipboard-codepoint-map = U+F418=git:
 clipboard-codepoint-map = U+F044=*
 clipboard-codepoint-map = U+F059=?
+clipboard-codepoint-map = U+F457=+
+clipboard-codepoint-map = U+F458=-
+clipboard-codepoint-map = U+F45A=mv:
+clipboard-codepoint-map = U+F487=stash:
 clipboard-codepoint-map = U+E606=py:
 clipboard-codepoint-map = U+F11F6=gcp:
 clipboard-codepoint-map = U+F08C0=[SSH]
