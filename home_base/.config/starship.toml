@@ -1,85 +1,133 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 add_newline = true
+
 format = """
+([](#d20f39)[ ](bg:#d20f39)$username$hostname[ ](bg:#d20f39)[ ](#d20f39))\
+[](peach)\
 $directory\
+[](bg:yellow fg:peach)\
 $git_branch\
 $git_status\
+[](fg:yellow bg:green)\
 $python\
-$ruby\
-$rust\
-$golang\
-$terraform\
+[](fg:green bg:sapphire)\
 $gcloud\
-$aws
-$username$hostname$character
-"""
+[](fg:sapphire bg:lavender)\
+$time\
+[ ](fg:lavender)\
+$cmd_duration\
+$line_break\
+$status\
+${custom.char_user}${custom.char_root}"""
+
+palette = 'catppuccin_mocha'
 
 [username]
-style_user = "#e99d2a bold"
+show_always = false
+style_user = "bold bg:#d20f39 fg:#ffffff"
+style_root = "bold bg:#d20f39 fg:#ffffff"
 format = '[$user]($style)'
 
 [hostname]
-style = "#e99d2a bold"
-format = '[(@$hostname)]($style)'
-
-[character]
-format = "$symbol "
-success_symbol = "[\\$](#e99d2a bold)"
-error_symbol = "[\\$](bright-red bold)"
+ssh_only = true
+ssh_symbol = "󰣀"
+style = "bold bg:#d20f39 fg:#ffffff"
+format = '[@$hostname $ssh_symbol]($style)'
 
 [directory]
-style = "#e99d2a bold"
-truncate_to_repo = false
+style = "bg:peach fg:crust"
+repo_root_style = "bold bg:peach fg:crust"
+read_only = " 󰌾"
+read_only_style = "bg:peach fg:#d20f39 bold"
+truncate_to_repo = true
 truncation_length = 0
-format = '[\[$read_only]($style)[$path\]]($style) '
+format = '[ $path]($style)[$read_only]($read_only_style)[ ]($style)'
+repo_root_format = '[ ]($style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)[ ]($style)'
 
 [git_branch]
-symbol = ''
-style = "purple"
-format = '[\[$branch(:$remote_branch)]($style)'
+symbol = ""
+style = "bg:yellow fg:crust"
+format = '[ $symbol $branch(:$remote_branch) ]($style)'
 
 [git_status]
-style = "purple"
-format = '[$modified$staged$deleted$renamed$untracked$stashed\] ]($style)'
-modified = '🔥'
-untracked = '❔'
-staged = '[+\($count\)](green)'
-deleted = '[-\($count\)](red)'
-renamed = '[ mv\($count\)](gray)'
-stashed = '[\(STASHED\)](gray)'
+style = "bg:yellow fg:crust"
+format = '([$modified$staged$deleted$renamed$untracked$stashed ]($style))'
+modified = ''
+untracked = ''
+staged = '[+\($count\)](#1e6600 bg:yellow bold)'
+deleted = '[-\($count\)](#d20f39 bg:yellow bold)'
+renamed = '[ mv\($count\)](#4c4f69 bg:yellow bold)'
+stashed = '[ \(STASHED:$count\)](#4c4f69 bg:yellow bold)'
 
 [python]
-symbol = '🐍'
-style = 'green bold'
-pyenv_version_name = true
-pyenv_prefix = ''
-format = '[${symbol}${pyenv_prefix}(${version})(\($virtualenv\)) ]($style)'
-
-[ruby]
-symbol = '💎'
-style = 'red bold'
-format = '[$symbol($version)]($style)'
-disabled = true
-
-[rust]
-disabled = true
-
-[golang]
-disabled = true
-
-[terraform]
-symbol = '💠'
-format = '[$symbol$workspace]($style) '
-disabled = true
+symbol = ""
+style = "bg:green fg:crust"
+format = '[ $symbol( $version)(\($virtualenv\)) ]($style)'
 
 [gcloud]
-style = "#4285F4"
-symbol = '☁️'
+symbol = "󱇶"
+style = "bg:sapphire fg:crust"
+format = '[ $symbol ($project):$account(@$domain) ]($style)'
 
-format = '[$symbol($project):$account(@$domain)]($style) '
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:lavender fg:crust"
+format = '[  $time ]($style)'
 
-[aws]
-style = "#FF9900"
-symbol = '☁️'
-format = '[$symbol($profile)(\[$duration\] )]($style) '
-disabled = true
+[cmd_duration]
+min_time = 2000
+show_milliseconds = true
+format = '[⏱️ took $duration ]($style)'
+style = "fg:lavender"
+disabled = false
+show_notifications = true
+min_time_to_notify = 45000
+
+[line_break]
+disabled = false
+
+[status]
+disabled = false
+style = "bold fg:red"
+format = '[✘ $status ]($style)'
+
+[custom.char_user]
+when = '[ "$(id -u)" -ne 0 ]'
+symbol = '\$'
+style = "bold fg:green"
+format = '[$symbol]($style) '
+
+[custom.char_root]
+when = '[ "$(id -u)" -eq 0 ]'
+symbol = '#'
+style = "bold fg:red"
+format = '[$symbol]($style) '
+
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"

@@ -50,4 +50,17 @@ keybind = cmd+b=text:\x1bb
 copy-on-select = clipboard
 right-click-action = paste
 
+# Strip Nerd Font / Powerline PUA glyphs when copying to clipboard,
+# and map key prompt icons to readable ASCII equivalents
+clipboard-codepoint-map = U+E000-U+F8FF=
+clipboard-codepoint-map = U+F0000-U+FFFFD=
+clipboard-codepoint-map = U+E0B0=U+007C
+clipboard-codepoint-map = U+F418=git:
+clipboard-codepoint-map = U+F044=*
+clipboard-codepoint-map = U+F059=?
+clipboard-codepoint-map = U+E606=py:
+clipboard-codepoint-map = U+F11F6=gcp:
+clipboard-codepoint-map = U+F08C0=[SSH]
+clipboard-codepoint-map = U+F033E=[RO]
+
 title-report = false
