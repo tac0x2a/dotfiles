@@ -13,7 +13,8 @@ font-size = 15
 # Themes: `ghostty +list-themes`
 # theme = Birds Of Paradise
 # theme = Cobalt Next Dark
-theme = Earthsong
+# theme = Earthsong
+theme = Catppuccin Mocha
 
 background-opacity = 0.90
 background-blur = true
