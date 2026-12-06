@@ -4,9 +4,10 @@
 export FZF_DEFAULT_OPTS=" -e \
  --bind=ctrl-k:kill-line,ctrl-v:page-down,alt-v:page-up,change:top \
  --reverse \
+ --info=inline-right \
  --no-scrollbar \
  --prompt='🔍 ' --pointer='👉' \
- --color=hl:red,hl+:red,bg+:239"
+ --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8,selected-bg:#45475a,border:#89b4fa,label:#cdd6f4"
 
 # fd を fzf のバックエンドに設定 (.gitignore を尊重し高速化)
 if command -v fd >/dev/null 2>&1; then
@@ -18,10 +19,12 @@ fi
 # Ctrl-x -> Ctrl-f : ディレクトリの移動履歴を表示 (zoxide / cdr)
 function fzf-select-dir() {
 	local selected_dir
+	local -a fzf_opts=(--no-sort)
+	command -v eza >/dev/null 2>&1 && fzf_opts+=(--preview 'eza -la --icons=auto --color=always {}' --preview-window 'right,50%,border-left')
 	if command -v zoxide >/dev/null 2>&1; then
-		selected_dir=$(zoxide query -l | fzf --no-sort)
+		selected_dir=$(zoxide query -l | fzf "${fzf_opts[@]}")
 	elif command -v cdr >/dev/null 2>&1; then
-		selected_dir=$(cdr -l | awk '{print $2}' | fzf --no-sort)
+		selected_dir=$(cdr -l | awk '{print $2}' | fzf "${fzf_opts[@]}")
 	fi
 	if [[ -n "$selected_dir" ]]; then
 		BUFFER="cd ${(q)selected_dir}"
@@ -80,9 +83,10 @@ function fzf-select-git-branch(){
 zle -N fzf-select-git-branch
 bindkey '^x^b' fzf-select-git-branch
 
-# Ctrl+x -> Ctrl+p : gh pr の の切り替え
+# Ctrl+x -> Ctrl+p : gh pr の切り替え (状況アイコン付き)
 function fzf-select-gh-pr(){
-	local pr_number=$(gh pr list --json number,title,headRefName,updatedAt --template '{{range .}}{{tablerow (printf "#%v" .number | autocolor "green") .title .headRefName (timeago .updatedAt)}}{{end}}' | fzf | awk '{print $1}')
+	local pr_template='{{range .}}{{$ciFail := false}}{{$ciPend := false}}{{range .statusCheckRollup}}{{if or (eq .conclusion "FAILURE") (eq .conclusion "TIMED_OUT") (eq .conclusion "CANCELLED") (eq .conclusion "ACTION_REQUIRED") (eq .state "FAILURE") (eq .state "ERROR")}}{{$ciFail = true}}{{else if or (eq .status "IN_PROGRESS") (eq .status "QUEUED") (eq .status "PENDING") (eq .state "PENDING")}}{{$ciPend = true}}{{end}}{{end}}{{$icon := "🟢"}}{{if .isDraft}}{{$icon = "📝"}}{{else if eq .mergeable "CONFLICTING"}}{{$icon = "💥"}}{{else if $ciFail}}{{$icon = "❌"}}{{else if eq .reviewDecision "CHANGES_REQUESTED"}}{{$icon = "🔧"}}{{else if $ciPend}}{{$icon = "⏳"}}{{else if eq .reviewDecision "APPROVED"}}{{$icon = "✅"}}{{else if eq .reviewDecision "REVIEW_REQUIRED"}}{{$icon = "👀"}}{{end}}{{tablerow (printf "#%v" .number | autocolor "green") $icon .title .headRefName (timeago .updatedAt)}}{{end}}'
+	local pr_number=$(gh pr list --limit 1000 --json number,title,headRefName,updatedAt,isDraft,mergeable,reviewDecision,statusCheckRollup --template "$pr_template" | fzf --preview 'gh pr view $(echo {1} | sed "s/^#//")' --preview-window 'down,60%,wrap' | awk '{print $1}')
 	if [ ! -z $pr_number ]; then
 		BUFFER="gh pr checkout '${pr_number}'"
 		CURSOR="${#BUFFER}"
