@@ -57,7 +57,7 @@ fi
 # atuin #
 #########
 if command -v atuin >/dev/null 2>&1; then
-	eval "$(atuin init zsh)"
+	eval "$(atuin init zsh --disable-up-arrow)"
 	# 初回のみ zsh の履歴 (~/.zsh_history) を自動インポート
 	if [[ -s ~/.zsh_history && ! -f ~/.local/share/atuin/.imported_from_zsh ]]; then
 		mkdir -p ~/.local/share/atuin

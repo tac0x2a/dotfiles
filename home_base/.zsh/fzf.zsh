@@ -52,7 +52,7 @@ bindkey '^r' fzf-select-history
 function fzf-select-gcloud-config(){
 	command -v gcloud >/dev/null 2>&1 || return
 
-	local config_name=$(gcloud config configurations list | tail -n +2 | fzf | awk '{print $1}')
+	local config_name=$(gcloud config configurations list | tail -n +2 | fzf --preview 'gcloud config configurations describe {1}' --preview-window 'down,50%,wrap' | awk '{print $1}')
 	if [ ! -z $config_name ]; then
 		BUFFER="gcloud config configurations activate '${config_name}'"
 		CURSOR="${#BUFFER}"
