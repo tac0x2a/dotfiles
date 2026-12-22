@@ -2,6 +2,7 @@
 cask "alt-tab"
 cask "google-japanese-ime"
 cask "ghostty"
+cask "rex-app"
 cask "google-chrome"
 cask "visual-studio-code"
 cask "raycast"
