@@ -35,6 +35,10 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 ###########
 eval "$(sheldon source)"
 # Please edit ~/.config/sheldon/plugins.toml
+# zsh-autosuggestions のデフォルト ZSH_AUTOSUGGEST_CLEAR_WIDGETS (accept-line 等) を壊さないよう読み込み後に追記する
+if (( $+functions[zsh-defer] )); then
+	zsh-defer -c 'ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(history-beginning-search-backward-end history-beginning-search-forward-end); typeset -f _zsh_autosuggest_bind_widgets >/dev/null && _zsh_autosuggest_bind_widgets'
+fi
 
 ##########
 # zoxide #
