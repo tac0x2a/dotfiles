@@ -81,8 +81,7 @@ show_milliseconds = true
 format = '[⏱️ took $duration ]($style)'
 style = "fg:lavender"
 disabled = false
-show_notifications = true
-min_time_to_notify = 45000
+show_notifications = false
 
 [line_break]
 disabled = false
