@@ -1,8 +1,11 @@
 -- Rex configuration
 -- Managed by dotfiles (stowed to ~/.config/rex/init.lua)
 
--- Focus next pane with Ctrl+O
+-- Pane navigation & layout
 rex.bind("ctrl+o", "pane.focus_next")
+rex.bind("ctrl+shift+o", "pane.focus_previous")
+rex.bind("shift+cmd+enter", "pane.zoom")
+rex.bind("cmd+p", "pane.go_to")
 
 -- Emacs-style Copy Mode keybindings (Cmd as Meta)
 rex.bind("copy/ctrl+p", "pane.copy_mode.move", { to = "up" })
@@ -19,9 +22,12 @@ rex.bind("copy/cmd+shift+,", "pane.copy_mode.move", { to = "history_top" })
 rex.bind("copy/cmd+shift+.", "pane.copy_mode.move", { to = "history_bottom" })
 
 rex.bind("copy/ctrl+space", "pane.copy_mode.select", { mode = "char" })
+rex.bind("copy/ctrl+x>ctrl+x", "pane.copy_mode.swap_ends")
 rex.bind("copy/cmd+w", "pane.copy_mode.yank")
 rex.bind("copy/ctrl+k", "pane.copy_mode.copy_to_line_end")
 
 rex.bind("copy/ctrl+s", "pane.copy_mode.search", { direction = "forward" })
 rex.bind("copy/ctrl+r", "pane.copy_mode.search", { direction = "backward" })
+rex.bind("copy/cmd+g", "pane.copy_mode.search_again", { direction = "same" })
+rex.bind("copy/shift+cmd+g", "pane.copy_mode.search_again", { direction = "opposite" })
 rex.bind("copy/ctrl+g", "pane.copy_mode.exit")
