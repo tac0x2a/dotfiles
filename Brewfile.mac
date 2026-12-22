@@ -6,6 +6,7 @@ cask "rex-app"
 cask "google-chrome"
 cask "visual-studio-code"
 cask "raycast"
+cask "antigravity"
 cask "antigravity-cli"
 cask "antigravity-ide"
 
