@@ -1,3 +1,5 @@
 home_mac/.config/karabiner/*
 !home_mac/.config/karabiner/karabiner.json
+home_mac/.config/rex/*
+!home_mac/.config/rex/init.lua
 .gitconfig.local
