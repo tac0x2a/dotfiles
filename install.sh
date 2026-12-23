@@ -61,11 +61,18 @@ fi
 [[ -d ~/.dotfiles ]] || git clone https://github.com/tac0x2a/dotfiles.git ~/.dotfiles
 
 echo "==> Linking dotfiles..."
+# Remove legacy ~/.gitconfig symlink so ~/.gitconfig stays a local file
+[[ -L ~/.gitconfig ]] && rm -f ~/.gitconfig
+
 STOW_PACKAGES="home_base"
 [[ $OS == "Mac" ]] && STOW_PACKAGES="home_base home_mac"
 stow -v -R -d "${DOTFILES_DIR}" -t "$HOME" $STOW_PACKAGES
 
-[[ -e ~/.gitconfig.local ]] || cat <<'EOF' > ~/.gitconfig.local
+# Keep ~/.gitconfig as a machine-local file so `git config --global` and
+# `gh auth setup-git` write here instead of modifying ~/.config/git/config
+[[ -e ~/.gitconfig ]] || cat <<'EOF' > ~/.gitconfig
+# Machine-local Git configuration (not managed by dotfiles).
+# `git config --global` and `gh auth setup-git` write here.
 # [user]
 #     name = Your Name
 #     email = your.email@example.com
